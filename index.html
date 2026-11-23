@@ -73,45 +73,64 @@ h1, h2, h3, p, ul { margin: 0; }
 .top .btn { min-height: 44px; padding: 0 20px; font-size: 15px; }
 
 .hero { overflow: hidden; background: linear-gradient(180deg, var(--midnight) 0, rgba(15, 37, 87, 0) 160px), linear-gradient(120deg, var(--deep) 0%, var(--midnight) 35%, var(--blue) 100%); }
-.hero-in { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); column-gap: 40px; align-items: center; padding-top: 72px; padding-bottom: 88px; }
+.hero-in { display: grid; grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); column-gap: 48px; align-items: center; padding-top: 72px; padding-bottom: 88px; }
 .kick { display: inline-block; font-size: 14px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); }
-h1 { margin-top: 16px; font-size: clamp(2.6rem, 1.4rem + 4.2vw, 4.75rem); font-weight: 800; line-height: 1.02; letter-spacing: -.035em; text-wrap: balance; }
+h1 { margin-top: 16px; font-size: clamp(2.5rem, 1.4rem + 3.6vw, 4.25rem); font-weight: 800; line-height: 1.02; letter-spacing: -.035em; text-wrap: balance; }
 .lead { margin-top: 24px; max-width: 32em; font-size: clamp(1.1rem, 1rem + .4vw, 1.25rem); line-height: 1.5; color: var(--on-brand-soft); text-wrap: pretty; }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
 .trust { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin-top: 28px; font-size: 16px; font-weight: 700; color: var(--on-brand-soft); }
 .trust .sep { color: var(--on-brand-muted); }
 .trust .stars { color: var(--gold); letter-spacing: 2px; }
 
-.collage { position: relative; aspect-ratio: 600 / 560; }
+.collage { position: relative; aspect-ratio: 640 / 600; }
 .win { position: absolute; overflow: hidden; border-radius: 12px; background: #fff; box-shadow: var(--shadow-win); }
-.win .bar { display: flex; align-items: center; gap: 5px; height: 24px; padding: 0 10px; background: #EEF2FA; }
+.win .bar { display: flex; align-items: center; gap: 5px; height: 22px; padding: 0 10px; background: #EEF2FA; }
 .win .bar i { width: 7px; height: 7px; border-radius: 50%; background: #BCC8E2; }
 .win img { width: 100%; }
-.c-web { left: 0; top: 6%; width: 74%; rotate: -2.5deg; }
-.phone { position: absolute; width: 33%; aspect-ratio: 9 / 18.5; border-radius: 30px; padding: 7px; background: #0A1022; box-shadow: var(--shadow-win); }
-.phone .scr { position: relative; height: 100%; overflow: hidden; border-radius: 24px; background: #fff; }
-.c-tr { right: 0; top: 0; rotate: 4deg; }
-.c-app { left: 40%; top: 40%; rotate: -1.5deg; z-index: 2; }
+.c-web { left: 0; top: 3%; width: 62%; z-index: 1; }
+.phone { position: absolute; width: 22%; aspect-ratio: 9 / 18.5; border-radius: 24px; padding: 5px; background: #0A1022; box-shadow: var(--shadow-win); }
+.phone .scr { position: relative; height: 100%; overflow: hidden; border-radius: 19px; background: #fff; }
+.c-app { left: 53%; bottom: 1%; z-index: 3; }
+.c-tr { right: 0; bottom: 7%; z-index: 4; }
+.ipad { position: absolute; left: 0; bottom: 0; z-index: 2; width: 50%; aspect-ratio: 4 / 3; border-radius: 20px; padding: 9px; background: #0A1022; box-shadow: var(--shadow-win); }
+.ipad .scr { position: relative; height: 100%; overflow: hidden; border-radius: 12px; background: #000; }
+.ipad .bg { position: absolute; inset: -24px; width: calc(100% + 48px); height: calc(100% + 48px); max-width: none; object-fit: cover; filter: blur(14px) brightness(.55); }
+.ipad .fg { width: 100%; height: 100%; object-fit: cover; }
+.ipad .ctl { position: absolute; left: 10px; right: 10px; bottom: 9px; display: flex; align-items: center; gap: 8px; color: #fff; font-size: 10px; font-weight: 700; }
+.ipad .ctl .pl { width: 0; height: 0; border-left: 9px solid #fff; border-top: 6px solid transparent; border-bottom: 6px solid transparent; }
+.ipad .ctl .pb { flex: 1; height: 4px; border-radius: 99px; background: rgba(255, 255, 255, .3); }
+.ipad .ctl .pb i { display: block; width: 46%; height: 100%; border-radius: inherit; background: var(--gold); }
+.adc { position: absolute; right: 0; top: 0; z-index: 2; width: 34%; overflow: hidden; border-radius: 14px; background: #fff; color: var(--ink); box-shadow: var(--shadow-win); font-size: 10px; }
+.adc .ah { display: flex; align-items: center; gap: 7px; padding: 8px 9px; }
+.adc .av { display: grid; place-items: center; flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--midnight); color: #fff; font-size: 9px; font-weight: 800; }
+.adc .ah b { display: block; font-size: 10.5px; line-height: 1.2; }
+.adc .ah span { color: var(--muted); font-size: 9px; }
+.adc p { padding: 0 9px 7px; font-size: 10px; line-height: 1.35; }
+.adc img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: center 30%; }
+.adc .ab { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 7px 9px; background: #F0F2F5; }
+.adc .ab small { display: block; font-size: 8px; letter-spacing: .04em; color: var(--muted); }
+.adc .ab b { font-size: 10px; }
+.adc .ab span { flex: none; padding: 5px 8px; border-radius: 7px; background: var(--blue); color: #fff; font-weight: 700; font-size: 9.5px; }
 
-.tr { height: 100%; background: #0E1730; color: #fff; padding: 22px 12px 12px; font-size: 11px; line-height: 1.4; }
-.tr .hd { display: flex; align-items: center; justify-content: space-between; font-weight: 700; font-size: 10.5px; color: var(--on-brand-soft); }
+.tr { height: 100%; background: #0E1730; color: #fff; padding: 20px 10px 10px; font-size: 11px; line-height: 1.4; }
+.tr .hd { display: flex; align-items: center; justify-content: space-between; gap: 4px; font-weight: 700; font-size: 9.5px; white-space: nowrap; color: var(--on-brand-soft); }
 .tr .live { display: inline-flex; align-items: center; gap: 5px; color: #FF8A8A; }
 .tr .live::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #FF5A5A; }
 .tr .langs { display: flex; flex-wrap: wrap; gap: 4px; margin: 10px 0 12px; }
 .tr .langs span { padding: 3px 7px; border-radius: 99px; background: rgba(255, 255, 255, .1); font-size: 9.5px; font-weight: 700; }
 .tr .langs span.on { background: var(--gold); color: var(--midnight); }
-.phone .tr p { margin: 0 0 9px; font-size: 12px; font-weight: 600; color: #E8EDFA; }
+.phone .tr p { margin: 0 0 8px; font-size: 11px; font-weight: 600; color: #E8EDFA; }
 .phone .tr p.old { color: #7F8DB3; font-weight: 500; }
-.tr .aud { position: absolute; left: 12px; right: 12px; bottom: 12px; display: flex; align-items: center; justify-content: space-between; padding: 7px 10px; border-radius: 12px; background: rgba(255, 255, 255, .08); font-size: 10px; font-weight: 700; }
+.tr .aud { position: absolute; left: 8px; right: 8px; bottom: 10px; display: flex; align-items: center; justify-content: space-between; padding: 7px 10px; border-radius: 12px; background: rgba(255, 255, 255, .08); font-size: 10px; font-weight: 700; }
 .tr .aud b { padding: 2px 7px; border-radius: 99px; background: #2FBF71; color: #04230F; font-size: 9px; }
 
 .app { height: 100%; background: var(--soft); font-size: 11px; color: var(--ink); }
-.app .ah { padding: 22px 12px 12px; background: var(--midnight); color: #fff; }
-.app .ah b { display: block; font-size: 14px; font-weight: 800; }
-.app .ah span { font-size: 10px; color: var(--on-brand-soft); }
-.app .tile { margin: 8px 10px 0; padding: 9px 10px; border-radius: 12px; background: #fff; box-shadow: 0 1px 2px rgba(11, 23, 54, .08); }
-.app .tile b { display: block; font-size: 11.5px; }
-.app .tile span { font-size: 10px; color: var(--muted); }
+.app .ah { padding: 20px 10px 10px; background: var(--midnight); color: #fff; }
+.app .ah b { display: block; font-size: 12.5px; font-weight: 800; white-space: nowrap; }
+.app .ah span { display: block; font-size: 9px; color: var(--on-brand-soft); white-space: nowrap; }
+.app .tile { margin: 7px 7px 0; padding: 7px 8px; border-radius: 12px; background: #fff; box-shadow: 0 1px 2px rgba(11, 23, 54, .08); }
+.app .tile b { display: block; font-size: 10.5px; white-space: nowrap; }
+.app .tile span { display: block; font-size: 9px; color: var(--muted); white-space: nowrap; }
 .app .tile.give { background: var(--gold); }
 .app .tile.give span { color: #4A3A00; }
 
@@ -134,24 +153,25 @@ h3 { margin-top: 6px; color: var(--ink); font-size: 1.5rem; font-weight: 800; li
 .card .more svg { width: 15px; height: 15px; transition: transform .2s var(--ease); }
 .card .more:hover svg { transform: translateX(4px); }
 .k-web { grid-column: span 4; }
-.k-tr { grid-column: span 2; grid-row: span 2; }
+.k-tr { grid-column: span 2; }
 .k-app { grid-column: span 2; }
 .k-anim { grid-column: span 2; }
-.k-ads { grid-column: span 3; }
-.k-auto { grid-column: span 3; }
+.k-ads { grid-column: span 2; }
+.k-auto { grid-column: span 6; }
+.k-auto .flow { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 
 .v-web { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; padding: 0 24px 24px; }
 .v-web a { display: block; overflow: hidden; border: 1px solid var(--line); border-radius: 10px; transition: transform .25s var(--ease); }
 .v-web a:hover { transform: translateY(-3px); }
 .v-web img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
-.v-tr { flex: 1; display: flex; align-items: stretch; justify-content: center; padding: 8px 24px 0; background: linear-gradient(180deg, #fff 0, var(--soft) 100%); }
-.v-tr .phone { position: relative; width: 70%; max-width: 250px; border-radius: 30px 30px 0 0; padding-bottom: 0; aspect-ratio: auto; height: auto; min-height: 330px; }
-.v-tr .tr p { font-size: 15px; line-height: 1.45; margin-bottom: 14px; }
-.v-tr .tr .langs span { font-size: 11px; }
-.v-tr .tr { padding-top: 26px; }
-.v-tr .phone .scr { border-radius: 24px 24px 0 0; }
+.v-tr { flex: 1; display: flex; align-items: flex-end; justify-content: center; min-height: 210px; padding: 8px 24px 0; overflow: hidden; background: linear-gradient(180deg, #fff 0, var(--soft) 100%); }
+.v-tr .phone { position: relative; width: 210px; aspect-ratio: auto; height: 220px; border-radius: 28px 28px 0 0; padding: 7px 7px 0; }
+.v-tr .phone .scr { border-radius: 22px 22px 0 0; }
+.v-tr .tr { padding-top: 18px; }
+.v-tr .tr p { font-size: 13.5px; line-height: 1.4; margin-bottom: 10px; }
+.v-tr .tr .langs span { font-size: 10.5px; }
 .v-anim { margin: 0 24px 24px; height: 210px; border-radius: 14px; overflow: hidden; position: relative; }
-.v-anim img { width: 100%; height: 100%; object-fit: cover; object-position: center 60%; }
+.v-anim img { width: 100%; height: 100%; object-fit: cover; object-position: center 55%; }
 .v-anim span { position: absolute; left: 10px; bottom: 10px; padding: 4px 10px; border-radius: 99px; background: rgba(10, 16, 34, .72); color: #fff; font-size: 12px; font-weight: 700; }
 .v-app { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0 24px 24px; }
 .v-app div { flex: 1; padding: 12px; border-radius: 12px; background: var(--soft); font-size: 13px; font-weight: 700; color: var(--ink); }
@@ -192,9 +212,9 @@ h3 { margin-top: 6px; color: var(--ink); font-size: 1.5rem; font-weight: 800; li
   .hero-in { grid-template-columns: minmax(0, 1fr); row-gap: 48px; padding-top: 48px; padding-bottom: 64px; }
   .collage { max-width: 640px; }
   .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .k-web, .k-ads, .k-auto { grid-column: span 2; }
-  .k-tr { grid-column: span 1; grid-row: span 2; }
-  .k-app, .k-anim { grid-column: span 1; }
+  .k-web, .k-auto { grid-column: span 2; }
+  .k-tr, .k-app, .k-anim, .k-ads { grid-column: span 1; }
+  .k-auto .flow { grid-template-columns: minmax(0, 1fr); }
   .svc, .how { padding: 64px 0; }
   .cta-panel { padding: 48px; }
   .cta-mark { display: none; }
@@ -208,21 +228,27 @@ h3 { margin-top: 6px; color: var(--ink); font-size: 1.5rem; font-weight: 800; li
   .actions .btn { flex: 1 1 auto; }
   .trust .sep-2 { display: none; }
   .trust-last { flex-basis: 100%; }
-  .collage { aspect-ratio: 358 / 400; }
-  .c-web { width: 86%; top: 4%; }
-  .phone { width: 40%; border-radius: 22px; padding: 5px; }
-  .phone .scr { border-radius: 18px; }
-  .c-tr { top: 36%; right: 0; z-index: 3; }
-  .c-app { left: 4%; top: 42%; z-index: 2; }
-  .tr, .app .ah { padding-top: 14px; }
-  .tr p { font-size: 10px; margin-bottom: 6px; }
-  .tr .langs span { font-size: 8.5px; }
+  .collage { aspect-ratio: 358 / 380; }
+  .c-web { top: 6%; width: 74%; }
+  .adc { width: 44%; }
+  .adc .ah { padding: 6px 7px; }
+  .adc p { display: none; }
+  .ipad { width: 64%; border-radius: 14px; padding: 6px; }
+  .ipad .scr { border-radius: 9px; }
+  .c-app { display: none; }
+  .phone { width: 30%; border-radius: 18px; padding: 4px; }
+  .phone .scr { border-radius: 15px; }
+  .c-tr { bottom: 2%; }
+  .tr { padding-top: 12px; }
+  .phone .tr p { font-size: 9px; margin-bottom: 5px; }
+  .tr .hd { font-size: 8px; }
+  .tr .langs span { font-size: 7.5px; padding: 2px 5px; }
+  .tr .aud { font-size: 7.5px; padding: 5px 6px; }
   .bento { grid-template-columns: minmax(0, 1fr); gap: 16px; margin-top: 32px; }
-  .k-web, .k-tr, .k-app, .k-anim, .k-ads, .k-auto { grid-column: span 1; grid-row: auto; }
+  .k-web, .k-tr, .k-app, .k-anim, .k-ads, .k-auto { grid-column: span 1; }
   .v-web { grid-template-columns: 1fr 1fr 1fr; gap: 8px; padding: 0 16px 16px; }
   .card .tx { padding: 20px 20px 18px; }
   .v-anim, .v-app, .ad, .flow { margin-left: 16px; margin-right: 16px; }
-  .v-tr .phone { height: 300px; width: 70%; }
   .svc, .how { padding: 48px 0; }
   .steps { grid-template-columns: minmax(0, 1fr); gap: 16px; }
   .cta { padding-bottom: 48px; }
@@ -234,8 +260,10 @@ h3 { margin-top: 6px; color: var(--ink); font-size: 1.5rem; font-weight: 800; li
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
   .collage > * { animation: rise .6s var(--ease) both; }
-  .c-tr { animation-delay: .08s; }
-  .c-app { animation-delay: .16s; }
+  .ipad { animation-delay: .08s; }
+  .c-app { animation-delay: .14s; }
+  .c-tr { animation-delay: .2s; }
+  .adc { animation-delay: .26s; }
   @keyframes rise { from { opacity: 0; translate: 0 18px; } }
 }
 </style>
@@ -290,19 +318,21 @@ h3 { margin-top: 6px; color: var(--ink); font-size: 1.5rem; font-weight: 800; li
       </div>
       <div class="collage" aria-hidden="true">
         <div class="win c-web"><div class="bar"><i></i><i></i><i></i></div><img src="churches/previews/grace.jpg" width="960" height="600" alt=""></div>
-        <div class="phone c-tr"><div class="scr"><div class="tr">
-          <div class="hd"><span>Sunday 10:30</span><span class="live">Live</span></div>
-          <div class="langs"><span>English</span><span class="on">Español</span><span>Tiếng Việt</span><span>한국어</span></div>
-          <p class="old">Bienvenidos a todos.</p>
-          <p>Hoy hablamos de la esperanza que tenemos en Cristo.</p>
-          <div class="aud">Audio en español <b>ON</b></div>
-        </div></div></div>
+        <div class="adc"><div class="ah"><span class="av">GH</span><div><b>Grace Harbor Church</b><span>Sponsored</span></div></div><p>Christmas Eve at Grace Harbor. Kids program, candlelight and a seat saved for you.</p><img src="churches/previews/grace.jpg" width="960" height="600" alt=""><div class="ab"><div><small>GRACEHARBOR.CHURCH</small><b>Christmas Eve services</b></div><span>Plan a visit</span></div></div>
+        <div class="ipad"><div class="scr"><img class="fg" src="home/animation-lamp.jpg" width="960" height="720" alt=""><div class="ctl"><span class="pl"></span><span class="pb"><i></i></span><span>0:42</span></div></div></div>
         <div class="phone c-app"><div class="scr"><div class="app">
           <div class="ah"><b>Grace Harbor</b><span>Sunday 9:00 and 11:00</span></div>
           <div class="tile"><b>Prayer requests</b><span>3 new this week</span></div>
           <div class="tile"><b>Small groups</b><span>Sign up for winter</span></div>
           <div class="tile"><b>Family night</b><span>Friday 6:30 pm</span></div>
           <div class="tile give"><b>Give</b><span>One tap, any device</span></div>
+        </div></div></div>
+        <div class="phone c-tr"><div class="scr"><div class="tr">
+          <div class="hd"><span>Sunday 10:30</span><span class="live">Live</span></div>
+          <div class="langs"><span>English</span><span class="on">Español</span></div>
+          <p class="old">Bienvenidos a todos.</p>
+          <p>Hoy hablamos de la esperanza que tenemos en Cristo.</p>
+          <div class="aud">Audio en español <b>ON</b></div>
         </div></div></div>
       </div>
     </div>
@@ -332,10 +362,10 @@ h3 { margin-top: 6px; color: var(--ink); font-size: 1.5rem; font-weight: 800; li
           <div class="tx"><span class="num">02</span><h3>Live translation</h3><p>Your sermon in other languages as it is spoken. Captions on the screen and translated text or audio on each listener's phone, opened with a QR code at the door.</p></div>
           <div class="v-tr" aria-hidden="true"><div class="phone"><div class="scr"><div class="tr">
             <div class="hd"><span>Sunday 10:30</span><span class="live">Live</span></div>
-            <div class="langs"><span>English</span><span>Español</span><span class="on">Tiếng Việt</span><span>Português</span><span>Kreyòl</span></div>
-            <p class="old">Chào mừng mọi người.</p>
-            <p class="old">Xin mời cả nhà cùng đứng lên.</p>
-            <p>Hôm nay chúng ta nói về niềm hy vọng chúng ta có trong Chúa Kitô.</p>
+            <div class="langs"><span>English</span><span class="on">Español</span></div>
+            <p class="old">Bienvenidos a todos.</p>
+            <p class="old">Por favor, pónganse de pie.</p>
+            <p>Hoy hablamos de la esperanza que tenemos en Cristo.</p>
           </div></div></div></div>
         </article>
         <article class="card k-app">
@@ -344,7 +374,7 @@ h3 { margin-top: 6px; color: var(--ink); font-size: 1.5rem; font-weight: 800; li
         </article>
         <article class="card k-anim">
           <div class="tx"><span class="num">04</span><h3>Animation and video</h3><p>Short animated stories, kids' Bible lessons, sermon series openers and explainers, with voice and music.</p></div>
-          <div class="v-anim"><img src="home/animation-still.jpg" width="360" height="640" alt="A still from one of our 3D animated stories"><span>From our 3D story series</span></div>
+          <div class="v-anim"><img src="home/animation-lamp.jpg" width="960" height="720" alt="The house on the hill from The Lamp on the Hill, one of our 3D animated stories" loading="lazy"><span>The Lamp on the Hill, our 3D story</span></div>
         </article>
         <article class="card k-ads">
           <div class="tx"><span class="num">05</span><h3>Ads and outreach</h3><p>Google and Facebook ads that bring new families to Plan a Visit, with every visit form counted. We also help eligible nonprofits apply for Google Ad Grants.</p></div>
