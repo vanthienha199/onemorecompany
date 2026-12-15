@@ -89,6 +89,12 @@ h1, h2, h3, p, ul { margin: 0; }
 .top { position: sticky; top: 0; z-index: 20; background: var(--brand-midnight); }
 .top-in { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 72px; }
 .top .btn { min-height: 44px; padding: 0 20px; font-size: 15px; }
+.nav { display: flex; align-items: center; gap: 24px; }
+.nav a.l { position: relative; display: inline-flex; align-items: center; min-height: 44px; color: var(--on-brand-soft); font-weight: 600; font-size: 15px; text-decoration: none; }
+.nav a.l::after { content: ""; position: absolute; left: 0; right: 0; bottom: 8px; height: 2px; background: var(--brand-gold); transform: scaleX(0); transform-origin: left; transition: transform .2s var(--ease); }
+.nav a.l:hover::after { transform: scaleX(1); }
+@media (max-width: 639px) { .nav { gap: 16px; } }
+@media (max-width: 379px) { .nav a.l { display: none; } }
 
 .hero { overflow: hidden; background: linear-gradient(180deg, var(--brand-midnight) 0, rgba(15, 37, 87, 0) 160px), linear-gradient(120deg, var(--brand-deep) 0%, var(--brand-midnight) 35%, var(--brand-blue) 100%); }
 .hero-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); column-gap: 48px; align-items: start; padding-top: 64px; padding-bottom: 48px; }
@@ -267,7 +273,10 @@ h3 { color: var(--ink); font-size: 1.375rem; font-weight: 800; line-height: 1.2;
       <svg viewBox="0 0 240 240" aria-hidden="true"><use href="#omc-mark"/></svg>
       <span class="wm">One More<small>COMPANY</small></span>
     </a>
-    <a class="btn btn-white" href="mailto:hello@onemorecompany.net">Email us</a>
+    <nav class="nav" aria-label="Main">
+      <a class="l" href="../shorts/">Shorts</a>
+      <a class="btn btn-white" href="mailto:hello@onemorecompany.net">Email us</a>
+    </nav>
   </div>
 </header>
 
@@ -398,6 +407,7 @@ h3 { color: var(--ink); font-size: 1.375rem; font-weight: 800; line-height: 1.2;
         <span class="wm">One More<small>COMPANY</small></span>
       </div>
       <ul class="foot-list">
+        <li><a href="../shorts/">Shorts</a></li>
         <li><a href="mailto:hello@onemorecompany.net">hello@onemorecompany.net</a></li>
         <li>Orlando, FL</li>
         <li>&copy; 2026 One More Company</li>
