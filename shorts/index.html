@@ -101,9 +101,9 @@ h1.title { position: relative; margin-top: 20px; color: #fff; font-size: clamp(2
 .cm { position: absolute; bottom: 6%; will-change: transform; }
 .cm img, .cm svg { display: block; width: 100%; height: 100%; object-fit: contain; }
 .cm .ci { transform-origin: 50% 100%; }
-.cm-parry { left: 0; width: 50%; aspect-ratio: 924 / 1042; filter: drop-shadow(0 18px 24px rgba(0, 0, 0, .55)); }
-.cm-eli { left: 38%; width: 36%; aspect-ratio: 610 / 933; bottom: 5%; z-index: 2; filter: drop-shadow(0 18px 24px rgba(0, 0, 0, .55)); }
-.cm-faith { right: 0; width: 20%; aspect-ratio: 240 / 540; bottom: 6.5%; }
+.cm-kai { left: 13%; width: 38%; aspect-ratio: 745 / 876; filter: drop-shadow(0 18px 24px rgba(0, 0, 0, .55)); }
+.cm-eli { left: 46%; width: 29%; aspect-ratio: 610 / 933; bottom: 5%; z-index: 2; filter: drop-shadow(0 18px 24px rgba(0, 0, 0, .55)); }
+.cm-faith { left: 0; width: 16%; aspect-ratio: 240 / 540; bottom: 6.5%; }
 .ground { position: absolute; left: -4%; right: -4%; bottom: 3%; height: 7%; border-radius: 50%; background: radial-gradient(closest-side, rgba(246, 199, 68, .3), transparent); filter: blur(6px); }
 
 /* ---------- section basics ---------- */
@@ -248,8 +248,8 @@ dialog.player::backdrop { background: rgba(8, 7, 6, .86); -webkit-backdrop-filte
   .hero-in { grid-template-columns: minmax(0, 1fr); row-gap: 24px; }
   .cast { max-width: 560px; aspect-ratio: 16 / 10; }
   .cm-faith { left: 0; right: auto; width: 15%; }
-  .cm-parry { left: 17%; width: 36%; }
-  .cm-eli { left: 50%; width: 26%; }
+  .cm-kai { left: 15%; width: 34%; }
+  .cm-eli { left: 47%; width: 26%; }
 }
 @media (max-width: 1023px) {
   .nav a.l { display: none; }
@@ -363,7 +363,7 @@ dialog.player::backdrop { background: rgba(8, 7, 6, .86); -webkit-backdrop-filte
       </div>
       <div class="cast" id="cast" aria-hidden="true">
         <div class="ground"></div>
-        <div class="cm cm-parry" data-d="22" style="--i:0"><img class="ci" src="img/parry.webp" alt="" width="924" height="1042" fetchpriority="high"></div>
+        <div class="cm cm-kai" data-d="22" style="--i:0"><img class="ci" src="img/kai.webp" alt="" width="745" height="876" fetchpriority="high"></div>
         <div class="cm cm-eli" data-d="34" style="--i:1"><img class="ci" src="img/eli.webp" alt="" width="610" height="933" fetchpriority="high"></div>
         <div class="cm cm-faith" data-d="14" style="--i:2">
           <svg class="ci" viewBox="0 0 240 540" overflow="visible" xmlns="http://www.w3.org/2000/svg">
@@ -615,6 +615,15 @@ dialog.player::backdrop { background: rgba(8, 7, 6, .86); -webkit-backdrop-filte
     if (L > w) title.style.fontSize = (F * w / L * .98) + 'px';
   }
   fitTitle();
+  // wide screens: stand the background cross in the empty right end of the cast column, clear of every character
+  var lc = $(".l-cross"), castEl = $("#cast"), heroEl = $(".hero");
+  function placeCross() {
+    if (innerWidth < 900) { lc.style.left = ""; lc.style.right = ""; lc.style.width = ""; return; }
+    var hb = heroEl.getBoundingClientRect(), e = $(".cm-eli .ci").getBoundingClientRect(), bw = heroEl.clientWidth * .38;
+    lc.style.width = bw + "px"; lc.style.right = "auto"; lc.style.left = (e.right - hb.left + 24 + bw * .14 - bw / 2) + "px";   // beam half-width is about 14% of the box
+  }
+  placeCross();
+  addEventListener("resize", placeCross);
   addEventListener('resize', fitTitle);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitTitle);
 
