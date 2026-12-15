@@ -88,6 +88,13 @@ h1 { margin-top: 16px; font-size: clamp(2.5rem, 1.4rem + 3.6vw, 4.25rem); font-w
 .win .bar i { width: 7px; height: 7px; border-radius: 50%; background: #BCC8E2; }
 .win img { width: 100%; }
 .c-web { left: 0; top: 3%; width: 62%; z-index: 1; }
+.laptop .lid { position: relative; padding: 2.4% 2.4% 2.6%; border-radius: 14px 14px 4px 4px; background: #0A1022; box-shadow: var(--shadow-win); }
+.laptop .cam { position: absolute; top: 0.9%; left: 50%; width: 5px; height: 5px; margin-left: -2.5px; border-radius: 50%; background: #2A3555; }
+.laptop .scr { overflow: hidden; border-radius: 3px; background: #000; }
+.laptop .scr img { display: block; width: 100%; }
+.laptop .base { position: relative; width: 112%; margin-left: -6%; height: 12px; border-radius: 2px 2px 12px 12px; background: linear-gradient(#D9DEEA, #9AA3B8); box-shadow: 0 8px 18px rgba(4, 10, 30, .35); }
+.laptop .base::before { content: ""; position: absolute; left: 50%; top: 0; width: 16%; height: 4px; margin-left: -8%; border-radius: 0 0 6px 6px; background: #8A93A8; }
+.phone .scr .shot { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
 .phone { position: absolute; width: 22%; aspect-ratio: 9 / 18.5; border-radius: 24px; padding: 5px; background: #0A1022; box-shadow: var(--shadow-win); }
 .phone .scr { position: relative; height: 100%; overflow: hidden; border-radius: 19px; background: #fff; }
 .c-app { left: 53%; bottom: 1%; z-index: 3; }
@@ -317,16 +324,10 @@ h3 { margin-top: 6px; color: var(--ink); font-size: 1.5rem; font-weight: 800; li
         <p class="trust"><span>Orlando, FL</span> <span class="sep" aria-hidden="true">·</span> <span class="stars" role="img" aria-label="5 stars">★★★★★</span> <span class="sep sep-2" aria-hidden="true">·</span> <span class="trust-last">100% Job Success on Upwork</span></p>
       </div>
       <div class="collage" aria-hidden="true">
-        <div class="win c-web"><div class="bar"><i></i><i></i><i></i></div><img src="churches/previews/grace.jpg" width="960" height="600" alt=""></div>
+        <div class="laptop c-web"><div class="lid"><span class="cam"></span><div class="scr"><img src="home/testimony-wall-desktop.jpg" width="1200" height="750" alt=""></div></div><div class="base"></div></div>
         <div class="adc"><div class="ah"><span class="av">GH</span><div><b>Grace Harbor Church</b><span>Sponsored</span></div></div><p>Christmas Eve at Grace Harbor. Kids program, candlelight and a seat saved for you.</p><img src="churches/previews/grace.jpg" width="960" height="600" alt=""><div class="ab"><div><small>GRACEHARBOR.CHURCH</small><b>Christmas Eve services</b></div><span>Plan a visit</span></div></div>
         <div class="ipad"><div class="scr"><img class="fg" src="home/film-every-tear.jpg" width="1280" height="960" alt=""><div class="ctl"><span class="pl"></span><span class="pb"><i></i></span><span>0:42</span></div></div></div>
-        <div class="phone c-app"><div class="scr"><div class="app">
-          <div class="ah"><b>Grace Harbor</b><span>Sunday 9:00 and 11:00</span></div>
-          <div class="tile"><b>Prayer requests</b><span>3 new this week</span></div>
-          <div class="tile"><b>Small groups</b><span>Sign up for winter</span></div>
-          <div class="tile"><b>Family night</b><span>Friday 6:30 pm</span></div>
-          <div class="tile give"><b>Give</b><span>One tap, any device</span></div>
-        </div></div></div>
+        <div class="phone c-app"><div class="scr"><img class="shot" src="home/testimony-camera-check.jpg" width="461" height="1000" alt=""></div></div>
         <div class="phone c-tr"><div class="scr"><div class="tr">
           <div class="hd"><span>Sunday 10:30</span><span class="live">Live</span></div>
           <div class="langs"><span>English</span><span class="on">Español</span></div>
