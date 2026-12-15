@@ -85,31 +85,26 @@ button { font: inherit; color: inherit; }
   background-size: 520px 520px; }
 .l-cross { top: -6%; right: 0; bottom: -6%; width: 54%; z-index: -1; background: url(../home/hero-cross.jpg) 50% 40% / cover no-repeat; -webkit-mask-image: linear-gradient(90deg, transparent 0, rgba(0, 0, 0, .55) 24%, #000 52%); mask-image: linear-gradient(90deg, transparent 0, rgba(0, 0, 0, .55) 24%, #000 52%); opacity: .85; }
 .hero::after { content: ""; position: absolute; inset: auto 0 0 0; height: 28%; z-index: -1; background: linear-gradient(180deg, rgba(16, 14, 13, 0), var(--bg)); pointer-events: none; }
-.hero-in { position: relative; width: 100%; padding-top: 48px; padding-bottom: 96px; }
+.hero-in { position: relative; width: 100%; display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); column-gap: 32px; align-items: center; padding-top: 48px; padding-bottom: 96px; }
+.htext { position: relative; z-index: 2; min-width: 0; }
 .kick { display: inline-flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); }
 .kick::before { content: ""; width: 28px; height: 2px; background: var(--gold); }
-
-.stagewrap { position: relative; margin-top: 20px; }
-h1.title { position: relative; z-index: 1; color: #fff; font-size: clamp(2.6rem, 1rem + 5.2vw, 6.5rem); font-weight: 800; line-height: 1.0; letter-spacing: -.04em; }
+h1.title { position: relative; margin-top: 20px; color: #fff; font-size: clamp(2.6rem, .8rem + 4.2vw, 4.75rem); font-weight: 800; line-height: 1.0; letter-spacing: -.04em; }
 .title .ln { display: block; white-space: nowrap; }
 .title .w { display: inline-block; }
 .title .w.gold { color: var(--gold); }
-.lead { position: relative; z-index: 2; margin-top: 28px; max-width: 34em; font-size: clamp(1.08rem, 1rem + .35vw, 1.25rem); line-height: 1.55; color: #DCD4C6; text-wrap: pretty; }
-.actions { position: relative; z-index: 2; display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+.lead { position: relative; margin-top: 28px; max-width: 34em; font-size: clamp(1.08rem, 1rem + .35vw, 1.25rem); line-height: 1.55; color: #DCD4C6; text-wrap: pretty; }
+.actions { position: relative; display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
 
-/* the cast: cut-outs placed by placeCast() around the title words */
-.cast { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
-.cm { position: absolute; left: 0; top: 0; will-change: transform; }
-.cm img, .cm svg { width: 100%; height: 100%; object-fit: contain; }
+/* the cast: its own column, never over the text */
+.cast { position: relative; z-index: 1; width: 100%; aspect-ratio: 10 / 9; pointer-events: none; }
+.cm { position: absolute; bottom: 6%; will-change: transform; }
+.cm img, .cm svg { display: block; width: 100%; height: 100%; object-fit: contain; }
 .cm .ci { transform-origin: 50% 100%; }
-.cm.behind { z-index: -1; }
-.cm-parry { filter: drop-shadow(0 18px 24px rgba(0, 0, 0, .55)); }
-.cm-eli { filter: drop-shadow(0 18px 24px rgba(0, 0, 0, .55)); z-index: 2; }
-.cm-lobby { filter: drop-shadow(0 10px 14px rgba(0, 0, 0, .5)); }
-.cm-faith .ci { transform-origin: 50% 0; }
-.ground { position: absolute; height: 18px; border-radius: 50%; background: radial-gradient(closest-side, rgba(246, 199, 68, .35), transparent); filter: blur(4px); }
-.faith-bar { position: absolute; height: 0.09em; border-radius: 99px; background: linear-gradient(90deg, rgba(246, 199, 68, 0), var(--gold) 30%, var(--gold-soft)); box-shadow: 0 0 18px rgba(246, 199, 68, .55); }
-html:not(.js) .cast { display: none; }
+.cm-parry { left: 0; width: 50%; aspect-ratio: 924 / 1042; filter: drop-shadow(0 18px 24px rgba(0, 0, 0, .55)); }
+.cm-eli { left: 38%; width: 36%; aspect-ratio: 610 / 933; bottom: 5%; z-index: 2; filter: drop-shadow(0 18px 24px rgba(0, 0, 0, .55)); }
+.cm-faith { right: 0; width: 20%; aspect-ratio: 240 / 540; bottom: 6.5%; }
+.ground { position: absolute; left: -4%; right: -4%; bottom: 3%; height: 7%; border-radius: 50%; background: radial-gradient(closest-side, rgba(246, 199, 68, .3), transparent); filter: blur(6px); }
 
 /* ---------- section basics ---------- */
 section { position: relative; }
@@ -233,7 +228,10 @@ dialog.player::backdrop { background: rgba(8, 7, 6, .86); -webkit-backdrop-filte
   .motion .lead { animation-delay: 420ms; }
   .motion .actions { animation-delay: 520ms; }
   .motion .cm .ci { animation: castin .7s var(--spring) both; animation-delay: calc(var(--i) * 120ms + 560ms); }
-  .motion .cm-faith .ci { animation: castin .7s var(--spring) both, sway 5s ease-in-out 1.6s infinite; animation-delay: calc(var(--i) * 120ms + 560ms), 1.6s; }
+  .motion .cm-faith .ci { animation: castin .7s var(--spring) both, wave 3.2s ease-in-out 1.6s infinite; animation-delay: calc(var(--i) * 120ms + 560ms), 1.6s; }
+  .motion .cm-faith .hand { transform-origin: 141px 166px; animation: hello 2.4s ease-in-out 1.4s infinite; }
+  @keyframes wave { 0%, 100% { translate: 0 0; } 50% { translate: 0 -4px; } }
+  @keyframes hello { 0%, 60%, 100% { rotate: 0deg; } 70% { rotate: -14deg; } 80% { rotate: 6deg; } 90% { rotate: -10deg; } }
   .motion .reveal { opacity: 0; translate: 0 24px; transition: opacity .6s var(--ease), translate .6s var(--ease); transition-delay: calc(var(--i, 0) * 70ms); }
   .motion .reveal.in { opacity: 1; translate: 0 0; }
   @keyframes wordin { from { opacity: 0; transform: translateY(.35em) rotate(2deg); } }
@@ -246,6 +244,13 @@ dialog.player::backdrop { background: rgba(8, 7, 6, .86); -webkit-backdrop-filte
 }
 
 /* ---------- responsive ---------- */
+@media (max-width: 899px) {
+  .hero-in { grid-template-columns: minmax(0, 1fr); row-gap: 24px; }
+  .cast { max-width: 560px; aspect-ratio: 16 / 10; }
+  .cm-faith { left: 0; right: auto; width: 15%; }
+  .cm-parry { left: 17%; width: 36%; }
+  .cm-eli { left: 50%; width: 26%; }
+}
 @media (max-width: 1023px) {
   .nav a.l { display: none; }
   .nav a.l.keep { display: inline; }
@@ -275,7 +280,6 @@ dialog.player::backdrop { background: rgba(8, 7, 6, .86); -webkit-backdrop-filte
   .top .btn { padding: 0 14px; }
   .hero-in { padding-top: 28px; padding-bottom: 56px; }
   .l-cross { width: 100%; opacity: .4; -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 40%, #000 70%, transparent); mask-image: linear-gradient(180deg, transparent 0, #000 40%, #000 70%, transparent); background-position: 50% 30%; }
-  .stagewrap { padding-bottom: 0; }
   .actions .btn { flex: 1 1 auto; }
   .parts { gap: 10px; }
   .parts .card h3 { font-size: .9375rem; }
@@ -345,39 +349,39 @@ dialog.player::backdrop { background: rgba(8, 7, 6, .86); -webkit-backdrop-filte
     <div class="layer l-cross" data-p=".22" data-d="10" aria-hidden="true"></div>
 
     <div class="wrap hero-in">
-      <span class="kick">Short films</span>
-      <div class="stagewrap" id="stage">
+      <div class="htext">
+        <span class="kick">Short films</span>
         <h1 class="title" id="hero-title">
-          <span class="ln l1"><span class="w" style="--i:0">Short</span> <span class="w" id="wFilms" style="--i:1">films</span></span>
-          <span class="ln l2"><span class="w" style="--i:2">for</span> <span class="w" style="--i:3">your</span> <span class="w gold" id="wMinistry" style="--i:4">ministry</span></span>
+          <span class="ln l1"><span class="w" style="--i:0">Short</span> <span class="w" style="--i:1">films</span></span>
+          <span class="ln l2"><span class="w" style="--i:2">for</span> <span class="w" style="--i:3">your</span> <span class="w gold" style="--i:4">ministry</span></span>
         </h1>
-        <div class="cast" id="cast" aria-hidden="true">
-          <div class="faith-bar" id="fBar"></div>
-          <div class="cm cm-faith" id="cFaith" data-d="16" style="--i:0">
-            <svg class="ci" viewBox="0 0 240 560" xmlns="http://www.w3.org/2000/svg">
-              <defs><filter id="fg" x="-60%" y="-30%" width="220%" height="160%"><feGaussianBlur stdDeviation="14"/></filter></defs>
-              <g filter="url(#fg)" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="#ffd56a" stroke-width="58" opacity=".9">
-                <polyline points="120,196 80,116 60,34"/><polyline points="120,196 160,116 180,34"/><polyline points="120,196 120,340"/>
-                <polyline points="120,340 106,430 100,516"/><polyline points="120,340 134,430 142,516"/>
-                <circle cx="120" cy="138" r="44" fill="#ffd56a" stroke="none"/>
-              </g>
-              <g stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="#fffaf0" stroke-width="22">
-                <polyline points="120,196 80,116 60,34"/><polyline points="120,196 160,116 180,34"/><polyline points="120,196 120,340"/>
-                <polyline points="120,340 106,430 100,516"/><polyline points="120,340 134,430 142,516"/>
-                <circle cx="120" cy="138" r="32" fill="#fffaf0" stroke="none"/>
-              </g>
-            </svg>
-          </div>
-          <div class="cm cm-lobby" id="cLobby" data-d="22" style="--i:1"><img class="ci" src="img/lobby.webp" alt="" width="992" height="1018" fetchpriority="high"></div>
-          <div class="ground" id="gnd"></div>
-          <div class="cm cm-parry" id="cParry" data-d="28" style="--i:2"><img class="ci" src="img/parry.webp" alt="" width="924" height="1042" fetchpriority="high"></div>
-          <div class="cm cm-eli" id="cEli" data-d="40" style="--i:3"><img class="ci" src="img/eli.webp" alt="" width="610" height="933" fetchpriority="high"></div>
+        <p class="lead">We write, animate and edit vertical films for churches and Christian organizations: Bible-story series, animated characters and sermon clips, each one under a minute and ready for Reels, Shorts and TikTok.</p>
+        <div class="actions">
+          <a class="btn btn-gold" href="#films">Watch the films <svg class="i-right" aria-hidden="true"><use href="#i-right"/></svg></a>
+          <a class="btn btn-ghost" href="mailto:hello@onemorecompany.net">Email us</a>
         </div>
       </div>
-      <p class="lead">We write, animate and edit vertical films for churches and Christian organizations: Bible-story series, animated characters and sermon clips, each one under a minute and ready for Reels, Shorts and TikTok.</p>
-      <div class="actions">
-        <a class="btn btn-gold" href="#films">Watch the films <svg class="i-right" aria-hidden="true"><use href="#i-right"/></svg></a>
-        <a class="btn btn-ghost" href="mailto:hello@onemorecompany.net">Email us</a>
+      <div class="cast" id="cast" aria-hidden="true">
+        <div class="ground"></div>
+        <div class="cm cm-parry" data-d="22" style="--i:0"><img class="ci" src="img/parry.webp" alt="" width="924" height="1042" fetchpriority="high"></div>
+        <div class="cm cm-eli" data-d="34" style="--i:1"><img class="ci" src="img/eli.webp" alt="" width="610" height="933" fetchpriority="high"></div>
+        <div class="cm cm-faith" data-d="14" style="--i:2">
+          <svg class="ci" viewBox="0 0 240 540" overflow="visible" xmlns="http://www.w3.org/2000/svg">
+            <defs><filter id="fg" x="-80%" y="-30%" width="260%" height="160%"><feGaussianBlur stdDeviation="14"/></filter></defs>
+            <g filter="url(#fg)" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="#ffd56a" stroke-width="58" opacity=".9">
+              <polyline points="120,158 94,232 86,300"/><polyline points="120,158 120,300"/>
+              <polyline points="120,300 102,410 94,516"/><polyline points="120,300 138,410 148,516"/>
+              <polyline class="hand" points="120,158 158,128 176,58"/>
+              <circle cx="120" cy="98" r="44" fill="#ffd56a" stroke="none"/>
+            </g>
+            <g stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="#fffaf0" stroke-width="22">
+              <polyline points="120,158 94,232 86,300"/><polyline points="120,158 120,300"/>
+              <polyline points="120,300 102,410 94,516"/><polyline points="120,300 138,410 148,516"/>
+              <polyline class="hand" points="120,158 158,128 176,58"/>
+              <circle cx="120" cy="98" r="32" fill="#fffaf0" stroke="none"/>
+            </g>
+          </svg>
+        </div>
       </div>
     </div>
   </section>
@@ -602,49 +606,17 @@ dialog.player::backdrop { background: rgba(8, 7, 6, .86); -webkit-backdrop-filte
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
 
-  /* ---------- cast around the title ---------- */
-  var stage = $('#stage'), title = $('#hero-title');
-  var C = { faith: $('#cFaith'), lobby: $('#cLobby'), parry: $('#cParry'), eli: $('#cEli') };
-  var AR = { faith: 240 / 560, lobby: 992 / 1018, parry: 924 / 1042, eli: 610 / 933 };
-  function put(el, x, y, h, ar) { el.style.left = x + 'px'; el.style.top = y + 'px'; el.style.height = h + 'px'; el.style.width = (h * ar) + 'px'; }
-  function placeCast() {
-    var sb = stage.getBoundingClientRect(), F = parseFloat(getComputedStyle(title).fontSize);
-    var R = function (el) { var r = el.getBoundingClientRect(); return { l: r.left - sb.left, r: r.right - sb.left, t: r.top - sb.top, b: r.bottom - sb.top, w: r.width, h: r.height }; };
-    var films = R($('#wFilms')), min = R($('#wMinistry')), W = stage.clientWidth;
-    var cap = F * .72, base2 = min.b - F * .2, base1 = films.b - F * .2, top2 = base2 - cap;
-    var narrow = W < 900;
-    // FAITH hangs from a short gold bar, glowing behind the group (it is first in the DOM, so it sits behind them)
-    var room = W - min.r, g = $('#gnd'), bar = $('#fBar');
-    var hang = function (cx, barY, fh) { var fw = fh * AR.faith; bar.style.left = (cx - fw * .9) + 'px'; bar.style.top = barY + 'px'; bar.style.width = (fw * 1.8) + 'px'; put(C.faith, cx - fw / 2, barY - fh * .045, fh, AR.faith); };
-    var ph = Math.min(cap * 4.4, (room - F * .2) / 1.46);
-    if (!narrow && ph > cap * 2.2) {
-      // Lobby stands on top of "ministry"; Parry and Eli stand on the second baseline, right of it
-      var lh = Math.min(cap * 1.75, (min.r - films.r - F * .1) / AR.lobby), lw = lh * AR.lobby;
-      C.lobby.style.display = lh > cap * .9 ? '' : 'none';
-      put(C.lobby, min.r - lw * 1.0, top2 - lh * .985, lh, AR.lobby);
-      var pw = ph * AR.parry, eh = ph * .82, ew = eh * AR.eli, px = min.r + F * .12, pt = base2 + cap * .1 - ph;
-      put(C.parry, px, pt, ph, AR.parry);
-      put(C.eli, Math.min(W - ew, px + pw * .62), base2 + cap * .16 - eh, eh, AR.eli);
-      var ex = Math.min(W - ew, px + pw * .62) + ew, fh = ph * .8;
-      hang(Math.min(W - fh * AR.faith * .9, ex + fh * AR.faith * .75), pt + ph * .02, fh);
-      g.style.left = (px - F * .1) + 'px'; g.style.top = (base2 + cap * .02) + 'px'; g.style.width = (pw * .62 + ew + F * .2) + 'px';
-      stage.style.paddingBottom = '';
-    } else {
-      // narrow screens: the three step out on a row in front of the title, standing on one ground glow
-      C.lobby.style.display = '';
-      var sh = Math.min(W * .46, 240), RW = Math.min(W, sh * 2.6), lh2 = sh * .6, eh2 = sh * .88, py = min.b + 14, gy = py + sh;
-      put(C.parry, RW * .01, gy - sh, sh, AR.parry);
-      put(C.lobby, RW * .5 - lh2 * AR.lobby * .45, gy - lh2 + sh * .02, lh2, AR.lobby);
-      put(C.eli, RW - eh2 * AR.eli - RW * .01, gy - eh2 + sh * .03, eh2, AR.eli);
-      hang(RW * .5, py + 10, sh * .64);
-      g.style.left = "0px"; g.style.top = (gy - 10) + "px"; g.style.width = RW + "px";
-      stage.style.paddingBottom = (sh + 12) + 'px';
-    }
+  /* ---------- the title always fits its column ---------- */
+  var title = $('#hero-title');
+  function fitTitle() {
+    title.style.fontSize = '';
+    var F = parseFloat(getComputedStyle(title).fontSize), w = title.clientWidth;
+    var L = Math.max.apply(null, $$('#hero-title .ln').map(function (l) { return l.scrollWidth; }));
+    if (L > w) title.style.fontSize = (F * w / L * .98) + 'px';
   }
-  placeCast();
-  addEventListener('resize', placeCast);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(placeCast);
-  addEventListener('load', placeCast);
+  fitTitle();
+  addEventListener('resize', fitTitle);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitTitle);
 
   /* ---------- depth: scroll parallax, pointer parallax, band ---------- */
   var PY = $$('[data-p]'), PD = $$('[data-d]'), PX = $$('[data-x]'), PS = $$("[data-s]"), band = $('.band'), hero = $('.hero'), top = $('#top');
