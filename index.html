@@ -173,7 +173,7 @@ h3 { margin-top: 6px; color: var(--ink); font-size: 1.5rem; font-weight: 800; li
 .k-auto { grid-column: span 6; }
 .k-auto .flow { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 
-.v-web { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; padding: 0 24px 24px; }
+.v-web { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; padding: 0 24px 24px; }
 .v-web a { display: block; overflow: hidden; border: 1px solid var(--line); border-radius: 10px; transition: transform .25s var(--ease); }
 .v-web a:hover { transform: translateY(-3px); }
 .v-web img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
@@ -263,7 +263,7 @@ h3 { margin-top: 6px; color: var(--ink); font-size: 1.5rem; font-weight: 800; li
   .tr .aud { font-size: 7.5px; padding: 5px 6px; }
   .bento { grid-template-columns: minmax(0, 1fr); gap: 16px; margin-top: 32px; }
   .k-web, .k-tr, .k-app, .k-anim, .k-ads, .k-auto { grid-column: span 1; }
-  .v-web { grid-template-columns: 1fr 1fr 1fr; gap: 8px; padding: 0 16px 16px; }
+  .v-web { grid-template-columns: 1fr 1fr; gap: 8px; padding: 0 16px 16px; }
   .card .tx { padding: 20px 20px 18px; }
   .v-anim, .v-app, .ad, .flow { margin-left: 16px; margin-right: 16px; }
   .svc, .how { padding: 48px 0; }
@@ -369,8 +369,9 @@ h3 { margin-top: 6px; color: var(--ink); font-size: 1.5rem; font-weight: 800; li
       <div class="bento">
         <article class="card k-web">
           <div class="tx"><span class="num">01</span><h3>Websites</h3><p>Service times and directions on the first screen, Plan a Visit, sermons, events, prayer requests and online giving. Fast on phones and easy for your staff to update.</p>
-          <a class="more" href="churches/">Click through three church demos <svg viewBox="0 0 16 16" aria-hidden="true"><use href="#i-right"/></svg></a></div>
+          <a class="more" href="churches/">Click through four church demos <svg viewBox="0 0 16 16" aria-hidden="true"><use href="#i-right"/></svg></a></div>
           <div class="v-web">
+            <a href="churches/faith-hope/"><img src="churches/previews/faith-hope.jpg" width="960" height="600" alt="Faith &amp; Hope Church demo site" loading="lazy"></a>
             <a href="churches/grace/"><img src="churches/previews/grace.jpg" width="960" height="600" alt="Grace Harbor Church demo site" loading="lazy"></a>
             <a href="churches/bold/"><img src="churches/previews/bold.jpg" width="960" height="600" alt="Northlight Church demo site" loading="lazy"></a>
             <a href="churches/heritage/"><img src="churches/previews/heritage.jpg" width="960" height="600" alt="St. Andrew's Fellowship demo site" loading="lazy"></a>
@@ -414,7 +415,7 @@ h3 { margin-top: 6px; color: var(--ink); font-size: 1.5rem; font-weight: 800; li
     <div class="wrap">
       <div class="head"><h2 id="how-title">How we work</h2></div>
       <ol class="steps">
-        <li><h3>Tell us what you need</h3><p>Send a short email with your church or organization and what is not working today.</p></li>
+        <li><h3>Tell us what you need</h3><p><a href="book/">Book a free 30-minute call</a> or send a short email about your church or organization and what is not working today.</p></li>
         <li><h3>Get a plan and a price</h3><p>We reply with what we would build, how long it takes and what it costs, in plain words.</p></li>
         <li><h3>We build, you review</h3><p>You see the work as it grows, we launch it with your team and keep it running after.</p></li>
       </ol>
@@ -444,6 +445,7 @@ h3 { margin-top: 6px; color: var(--ink); font-size: 1.5rem; font-weight: 800; li
     <div class="foot-in">
       <div class="brand"><svg viewBox="0 0 240 240" aria-hidden="true"><use href="#omc-mark"/></svg><span class="wm">One More<small>COMPANY</small></span></div>
       <ul class="foot-list">
+        <li><a href="book/">Book a call</a></li>
         <li><a href="churches/">Church websites</a></li>
         <li><a href="shorts/">Shorts</a></li>
         <li><a href="mailto:hello@onemorecompany.net">hello@onemorecompany.net</a></li>
@@ -451,7 +453,7 @@ h3 { margin-top: 6px; color: var(--ink); font-size: 1.5rem; font-weight: 800; li
         <li>&copy; 2026 One More Company</li>
       </ul>
     </div>
-    <p class="note">Grace Harbor, Northlight and St. Andrew's are demo churches with fictional names. Photos in the demos are free-license from Unsplash and Pexels.</p>
+    <p class="note">Faith &amp; Hope, Grace Harbor, Northlight and St. Andrew&rsquo;s are demo churches with fictional names. Photos in the demos are free-license from Unsplash and Pexels; the Faith &amp; Hope paintings were made with AI image tools.</p>
   </div>
 </footer>
 <script>

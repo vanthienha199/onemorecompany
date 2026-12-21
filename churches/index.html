@@ -128,6 +128,22 @@ h1 .by { margin-top: 16px; font-size: clamp(1.25rem, 1rem + .8vw, 1.625rem); fon
 @keyframes seal-in { from { opacity: 0; scale: 1.5; rotate: -26deg; } }
 
 .demos { padding: 96px 0; }
+.feat { position: relative; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); margin-top: 48px; overflow: hidden; border-radius: 20px; background: #0E0C0B; color: #fff; box-shadow: 0 1px 2px rgba(11, 23, 54, .1), 0 30px 60px -30px rgba(11, 23, 54, .55); isolation: isolate; }
+.feat::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(70% 90% at 100% 0%, rgba(255, 74, 28, .22), transparent 60%), radial-gradient(60% 80% at 0% 100%, rgba(29, 78, 216, .25), transparent 65%); }
+.feat-shot { position: relative; display: block; min-height: 100%; overflow: hidden; background: #000; }
+.feat-shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 0% 50%; transition: opacity .8s var(--ease), transform 1.2s var(--ease); }
+.feat-shot img.alt { opacity: 0; }
+.feat-body { display: flex; flex-direction: column; gap: 14px; padding: 40px; }
+.feat-tag { display: inline-flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #FF8A5C; }
+.feat-tag span { padding: 4px 10px; border-radius: 99px; background: #FF4A1C; color: #fff; letter-spacing: .06em; font-size: 12px; }
+.feat h3 { color: #fff; font-size: clamp(1.8rem, 1.2rem + 1.4vw, 2.4rem); letter-spacing: -.03em; }
+.feat-desc { color: #D9DDE8; font-size: 17px; text-wrap: pretty; }
+.feat-list { display: grid; gap: 8px; padding: 0; list-style: none; font-size: 15px; font-weight: 600; color: #fff; }
+.feat-list li { position: relative; padding-left: 26px; }
+.feat-list li::before { content: ""; position: absolute; left: 0; top: 8px; width: 14px; height: 3px; border-radius: 2px; background: #FF4A1C; }
+.feat .open .btn { min-height: 52px; }
+@media (hover: hover) { .feat:hover .feat-shot img.alt { opacity: 1; } .feat:hover .feat-shot img { transform: scale(1.03); } }
+@media (max-width: 1023px) { .feat { grid-template-columns: minmax(0, 1fr); } .feat-shot { aspect-ratio: 16 / 10; min-height: 0; } .feat-body { padding: 28px 24px 32px; } }
 .head { max-width: 720px; }
 h2 { color: var(--ink); font-size: clamp(1.75rem, 1.3rem + 1.8vw, 2.5rem); font-weight: 800; line-height: 1.1; letter-spacing: -.03em; text-wrap: balance; }
 .head p { max-width: 640px; margin-top: 16px; color: var(--muted); text-wrap: pretty; }
@@ -285,15 +301,15 @@ h3 { color: var(--ink); font-size: 1.375rem; font-weight: 800; line-height: 1.2;
     <div class="wrap hero-in">
       <div class="hero-copy">
         <h1><span>Church</span> <span>websites</span> <span class="by">by One More Company</span></h1>
-        <p class="lead">Three finished demo sites you can click through on your phone or computer.</p>
+        <p class="lead">Four finished demo sites you can click through on your phone or computer, from a simple welcome page to a cinematic story scroll.</p>
         <div class="actions">
-          <a class="btn btn-gold" href="#demos">See the three demos <svg class="i-down" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-down"/></svg></a>
+          <a class="btn btn-gold" href="#demos">See the demos <svg class="i-down" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-down"/></svg></a>
           <a class="btn btn-ghost" href="../book/?for=church">Book a free call</a>
         </div>
         <p class="trust"><span>Orlando, FL</span> <span class="sep" aria-hidden="true">·</span> <span class="stars" role="img" aria-label="5 stars">★★★★★</span> <span class="sep sep-2" aria-hidden="true">·</span> <span class="trust-last">100% Job Success on Upwork</span></p>
       </div>
       <div class="stack">
-        <a class="win win-b" href="bold/"><span class="bar" aria-hidden="true"><i></i><i></i><i></i></span><img src="previews/bold.jpg" width="960" height="600" alt="Northlight Church demo site, the bold and modern design" decoding="async"></a>
+        <a class="win win-b" href="faith-hope/"><span class="bar" aria-hidden="true"><i></i><i></i><i></i></span><img src="previews/faith-hope.jpg" width="960" height="600" alt="Faith &amp; Hope Church demo site, the cinematic story scroll design" decoding="async"></a>
         <a class="win win-h" href="heritage/"><span class="bar" aria-hidden="true"><i></i><i></i><i></i></span><img src="previews/heritage.jpg" width="960" height="600" alt="St. Andrew's Fellowship demo site, the traditional and reverent design" decoding="async"></a>
         <a class="win win-g" href="grace/"><span class="bar" aria-hidden="true"><i></i><i></i><i></i></span><img src="previews/grace.jpg" width="960" height="600" alt="Grace Harbor Church demo site, the warm and welcoming design" fetchpriority="high" decoding="async"></a>
         <div class="seal" role="img" aria-label="Free guarantee. One More Company.">
@@ -322,9 +338,26 @@ h3 { color: var(--ink); font-size: 1.375rem; font-weight: 800; line-height: 1.2;
   <section class="demos" aria-labelledby="demos">
     <div class="wrap">
       <div class="head">
-        <h2 id="demos">Three designs you can click through</h2>
+        <h2 id="demos">Four designs you can click through</h2>
         <p>Each one puts service times and your address on the first screen and includes a Plan a Visit form, sermons with a live stream countdown, events, prayer requests and Tithely giving. The churches are fictional. Your site gets your own name, photos and words.</p>
       </div>
+      <article class="feat">
+        <a class="feat-shot" href="faith-hope/" tabindex="-1" aria-hidden="true">
+          <img src="previews/faith-hope.jpg" width="960" height="600" alt="" loading="lazy" decoding="async">
+          <img class="alt" src="previews/faith-hope-cross.jpg" width="960" height="600" alt="" loading="lazy" decoding="async">
+        </a>
+        <div class="feat-body">
+          <p class="feat-tag"><span>New</span>Story scroll</p>
+          <h3>Faith &amp; Hope Church</h3>
+          <p class="feat-desc">For churches that want a website people remember. Visitors scroll through the Christmas story, the cross and the empty tomb, then step into your church today: Sundays, worship, your pastor, kids and how to give.</p>
+          <ul class="feat-list">
+            <li>Twelve full-screen scenes with giant type</li>
+            <li>Service times and Plan a Visit in the same scroll</li>
+            <li>Built for phones as carefully as for laptops</li>
+          </ul>
+          <p class="open"><a class="btn btn-gold" href="faith-hope/">Open the Faith &amp; Hope demo <svg class="i-right" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-right"/></svg></a></p>
+        </div>
+      </article>
       <div class="grid">
         <article class="demo">
           <a class="shot" href="grace/" tabindex="-1" aria-hidden="true"><img src="previews/grace.jpg" width="960" height="600" alt="" loading="lazy" decoding="async"></a>
@@ -408,13 +441,14 @@ h3 { color: var(--ink); font-size: 1.375rem; font-weight: 800; line-height: 1.2;
         <span class="wm">One More<small>COMPANY</small></span>
       </div>
       <ul class="foot-list">
+        <li><a href="../book/?for=church">Book a call</a></li>
         <li><a href="../shorts/">Shorts</a></li>
         <li><a href="mailto:hello@onemorecompany.net">hello@onemorecompany.net</a></li>
         <li>Orlando, FL</li>
         <li>&copy; 2026 One More Company</li>
       </ul>
     </div>
-    <p class="note">Demo churches, names and addresses are fictional. Photos are free-license from Unsplash and Pexels.</p>
+    <p class="note">Demo churches, names and addresses are fictional. Photos are free-license from Unsplash and Pexels. The paintings in the Faith &amp; Hope demo were made with AI image tools.</p>
   </div>
 </footer>
 <script>
