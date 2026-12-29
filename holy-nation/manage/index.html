@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Manage | Holy Nation Prophetic Embassy</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="same-origin">
+<meta name="theme-color" content="#0c0a07">
+<link rel="preload" as="font" type="font/woff2" href="../fonts/anton-latin.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="../fonts/hanken-grotesk-var.woff2" crossorigin>
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../css/cms.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="../index.html" aria-label="Holy Nation Prophetic Embassy, home">Holy Nation <span>Prophetic Embassy</span></a>
+  </div>
+</header>
+
+<main id="main" class="m-page">
+  <div class="m-wrap m-gate" id="gate" hidden>
+    <h1>Manage</h1>
+    <p class="m-lede">This page is for the church only. Type the passcode to add events and photos.</p>
+    <form id="gateForm" novalidate>
+      <div class="field" style="margin-top:32px">
+        <label for="pass">Passcode</label>
+        <input id="pass" name="passcode" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" maxlength="40">
+      </div>
+      <button class="btn btn-ink btn-big" id="gateBtn" type="submit">Open</button>
+      <p class="m-msg" id="gateMsg" role="status" hidden></p>
+    </form>
+  </div>
+
+  <div class="m-wrap" id="desk" hidden>
+    <h1>Manage</h1>
+    <p class="m-lede">What you add here shows on the website right away.</p>
+    <p class="m-msg" id="deskMsg" role="status" hidden></p>
+
+    <section class="m-card" aria-labelledby="evH">
+      <h2 id="evH">Events</h2>
+      <p>Overnights, crusades, special services. A past event moves under "Past events" by itself.</p>
+      <button class="btn btn-gold" id="evAdd" type="button">Add an event</button>
+      <p class="m-msg" id="evDone" role="status" hidden></p>
+      <form id="evForm" novalidate hidden>
+        <h3 id="evHead">Add an event</h3>
+        <div class="field">
+          <label for="evTitle">Name or theme of the event</label>
+          <input id="evTitle" name="title" type="text" maxlength="120" required>
+        </div>
+        <div class="m-two">
+          <div class="field">
+            <label for="evDay">Date</label>
+            <input id="evDay" name="day" type="date" required>
+          </div>
+          <div class="field">
+            <label for="evTime">Time</label>
+            <small>Not required. For example: 9:00 PM to 5:00 AM</small>
+            <input id="evTime" name="time" type="text" maxlength="60">
+          </div>
+        </div>
+        <div class="field">
+          <label for="evVenue">Venue</label>
+          <small>Not required.</small>
+          <input id="evVenue" name="venue" type="text" maxlength="160">
+        </div>
+        <div class="field">
+          <label for="evDetails">More words about the event</label>
+          <small>Not required.</small>
+          <textarea id="evDetails" name="details" rows="4" maxlength="1500"></textarea>
+        </div>
+        <div class="m-has" id="evHas" hidden>
+          <img id="evHasImg" alt="The picture this event has now">
+          <button class="m-btn m-btn-del" id="evDrop" type="button">Remove this picture</button>
+        </div>
+        <div class="field">
+          <label for="evPic">Picture or flyer</label>
+          <small>Not required. Choose one photo from your phone.</small>
+          <input id="evPic" name="picture" type="file" accept="image/*">
+        </div>
+        <div class="m-acts">
+          <button class="btn btn-ink" id="evSave" type="submit">Put it on the website</button>
+          <button class="btn btn-inkline" id="evCancel" type="button">Cancel</button>
+        </div>
+        <p class="m-msg" id="evMsg" role="status" hidden></p>
+      </form>
+      <ul class="m-list" id="evList"></ul>
+      <p class="m-none" id="evNone" hidden>No events yet.</p>
+    </section>
+
+    <section class="m-card" aria-labelledby="phH">
+      <h2 id="phH">Photos <span class="m-count" id="phCount"></span></h2>
+      <p>Photos of services and gatherings for the Gallery page. You can choose many at once. They are made smaller on your phone first, to save data.</p>
+      <div class="field" style="margin:20px 0 0">
+        <label for="phFiles">Add photos</label>
+        <input id="phFiles" type="file" accept="image/*" multiple>
+      </div>
+      <ul class="m-queue" id="phQueue" aria-live="polite"></ul>
+      <p class="m-msg" id="phDone" role="status" hidden></p>
+      <ul class="m-photos" id="phList"></ul>
+      <p class="m-none" id="phNone" hidden>No photos added yet.</p>
+    </section>
+
+    <p class="m-foot"><a href="../events/index.html">See the Events page</a><a href="../gallery/index.html">See the Gallery page</a><button class="m-link" id="signOut" type="button">Sign out</button></p>
+  </div>
+  <noscript><div class="m-wrap"><p class="m-lede">This page needs JavaScript turned on in your browser.</p></div></noscript>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <p class="foot-credit"><a href="https://onemorecompany.net/">Free website by One More Company</a></p>
+  </div>
+</footer>
+
+<script src="../js/manage.js" defer></script>
+</body>
+</html>

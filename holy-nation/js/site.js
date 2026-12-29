@@ -86,11 +86,10 @@
     });
   }
 
-  /* Gallery: tap a photo to see it large */
-  var shots = all("[data-shot]");
+  /* Gallery: tap a photo to see it large (photos the church adds later are included) */
   var lb = one("#lb");
-  if (shots.length && lb && typeof lb.showModal === "function") {
-    var img = one("#lbImg"), cap = one("#lbCap"), count = one("#lbCount"), at = 0, opener = null;
+  if (lb && typeof lb.showModal === "function") {
+    var img = one("#lbImg"), cap = one("#lbCap"), count = one("#lbCount"), at = 0, opener = null, shots = [];
     var show = function (i) {
       at = (i + shots.length) % shots.length;
       var a = shots[at];
@@ -99,8 +98,14 @@
       cap.textContent = a.getAttribute("data-shot");
       count.textContent = (at + 1) + " of " + shots.length;
     };
-    shots.forEach(function (a, i) {
-      a.addEventListener("click", function (e) { e.preventDefault(); opener = a; show(i); lb.showModal(); });
+    document.addEventListener("click", function (e) {
+      var a = e.target && e.target.closest ? e.target.closest("[data-shot]") : null;
+      if (!a) return;
+      e.preventDefault();
+      shots = all("[data-shot]");
+      opener = a;
+      show(shots.indexOf(a));
+      lb.showModal();
     });
     one("#lbPrev").addEventListener("click", function () { show(at - 1); });
     one("#lbNext").addEventListener("click", function () { show(at + 1); });

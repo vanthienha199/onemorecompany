@@ -18,6 +18,7 @@
 <link rel="preload" as="font" type="font/woff2" href="../fonts/anton-latin.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="../fonts/hanken-grotesk-var.woff2" crossorigin>
 <link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../css/cms.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -64,10 +65,9 @@
   </div>
 </section>
 
-<div class="wrap poster-wrap">
-  <!-- To add another event: copy this whole <article class="poster"> block, paste it under this one,
-       and change the day in data-event-day (year-month-day), the date, the theme and the venue.
-       The label turns to "Past event" by itself after that day. -->
+<div class="wrap poster-wrap" id="cmsEvents">
+  <!-- The church posts its own events on the Manage page; js/cms.js then replaces everything in this box.
+       The event below shows only while nothing has been posted or when the feed cannot be reached. -->
   <article class="poster" data-event-day="2026-12-31" aria-labelledby="ev1H">
     <div class="poster-date">
       <span class="p-state"><span data-event-label>Upcoming event</span><span class="p-left" data-event-left hidden></span></span>
@@ -127,5 +127,6 @@
 </footer>
 
 <script src="../js/site.js" defer></script>
+<script src="../js/cms.js" defer></script>
 </body>
 </html>
